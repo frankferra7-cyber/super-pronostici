@@ -280,7 +280,7 @@
         </select>
         <select id="adminSyncProvider" class="sync-select" title="Provider dati">
           <option value="auto">Auto</option>
-          <option value="apisports">API-Sports.io</option>
+          <option value="goalapi">GOAL API</option>
           <option value="sofascore">SofaScore</option>
           <option value="fotmob">FotMob</option>
         </select>
@@ -556,10 +556,10 @@
         if (!res.ok || payload?.ok === false) {
           syncFeedback = `Errore sync: ${payload?.error || `HTTP ${res.status}`}`;
         } else {
-          const asRem = payload?.apiSportsBudget?.remainingToday;
+          const asRem = payload?.goalApiBudget?.remainingToday;
           const sfRem = payload?.budget?.remainingToday;
           const quotaParts = [
-            typeof asRem === "number" ? `AS:${asRem}` : "",
+            typeof asRem === "number" ? `GA:${asRem}` : "",
             typeof sfRem === "number" ? `SF:${sfRem}` : "",
           ].filter(Boolean);
           const quotaStr = quotaParts.length ? ` · ${quotaParts.join("/")}` : "";
