@@ -68,6 +68,26 @@
       border: 1px solid #4c8c38; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .btn-force:disabled { opacity: .55; cursor: not-allowed; }
+    .sync-controls {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #0d1b2a;
+      border: 1px solid #2b4458;
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+    .sync-select {
+      background: #14283a;
+      color: #e6f0f8;
+      border: 1px solid #315068;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .badge-red {
       display: none; min-width: 18px; height: 18px; padding: 0 5px;
       border-radius: 10px; background: #ef4444; color: #fff;
@@ -252,9 +272,22 @@
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <div class="private" id="accountLabel">Area riservata</div>
-      <button id="adminForceSyncBtn" class="btn-force" type="button" style="display:none;" title="Forza aggiornamento immediato da Sofascore">
-        🔄 Forza Sync Sofa
-      </button>
+      <div id="adminSyncControls" class="sync-controls" aria-label="Controlli forzatura sync">
+        <select id="adminSyncMode" class="sync-select" title="Modalità di sincronizzazione">
+          <option value="force">Forza tutto (7gg)</option>
+          <option value="lineups">Solo formazioni (finestra)</option>
+          <option value="force_lineups">Forza formazioni</option>
+        </select>
+        <select id="adminSyncProvider" class="sync-select" title="Provider dati">
+          <option value="auto">Auto</option>
+          <option value="apisports">API-Sports.io</option>
+          <option value="sofascore">SofaScore</option>
+          <option value="fotmob">FotMob</option>
+        </select>
+        <button id="adminForceSyncBtn" class="btn-force" type="button" title="Forza aggiornamento immediato">
+          🔄 Forza Sync
+        </button>
+      </div>
       <button id="adminRequestsTab" class="btn-admin" type="button" style="display:none;">
         Richieste <span id="pendingRequestsBadge" class="badge-red">0</span>
       </button>
@@ -483,16 +516,29 @@
     async function forceSyncFromSofascore() {
       if (!isAdmin) return;
       const btn = document.getElementById("adminForceSyncBtn");
+      const modeChoice = document.getElementById("adminSyncMode")?.value || "force";
+      const providerChoice = document.getElementById("adminSyncProvider")?.value || "auto";
+
       btn.disabled = true;
-      btn.textContent = "⏳ Sync in corso...";
-      syncFeedback = "Aggiornamento 7 giorni in corso...";
+      btn.textContent = "⏳ Sync...";
+      syncFeedback = modeChoice === "lineups" ? "Controllo formazioni ufficiali..." : "Aggiornamento in corso...";
       setLiveStatus(realtimeChannel ? "subscribed" : "connecting");
 
       try {
         const { data: sessData } = await sb.auth.getSession();
         const token = sessData?.session?.access_token || SUPABASE_KEY;
         const selectedLeague = LEAGUES.find((l) => l.tab === currentTab);
-        const qs = new URLSearchParams({ force: "true", days: "7", limit: "20" });
+        const qs = new URLSearchParams({ days: "7", limit: "20" });
+
+        if (modeChoice === "force" || modeChoice === "force_lineups") {
+          qs.set("force", "true");
+        }
+        if (modeChoice === "lineups" || modeChoice === "force_lineups") {
+          qs.set("mode", "lineups");
+        }
+        if (providerChoice && providerChoice !== "auto") {
+          qs.set("provider", providerChoice);
+        }
         if (selectedLeague) {
           qs.set("league", selectedLeague.name);
         }
@@ -509,10 +555,17 @@
         const payload = await res.json().catch(() => ({}));
         if (!res.ok || payload?.ok === false) {
           syncFeedback = `Errore sync: ${payload?.error || `HTTP ${res.status}`}`;
-        } else if (payload.rateLimited) {
-          syncFeedback = `Salvati ${payload.count ?? 0} match (limite 429 attivo)`;
         } else {
-          syncFeedback = `Aggiornati ${payload.count ?? 0} match (7gg)`;
+          const asRem = payload?.apiSportsBudget?.remainingToday;
+          const sfRem = payload?.budget?.remainingToday;
+          const quotaParts = [
+            typeof asRem === "number" ? `AS:${asRem}` : "",
+            typeof sfRem === "number" ? `SF:${sfRem}` : "",
+          ].filter(Boolean);
+          const quotaStr = quotaParts.length ? ` · ${quotaParts.join("/")}` : "";
+          syncFeedback = payload.rateLimited
+            ? `Salvati ${payload.count ?? 0} match (429)${quotaStr}`
+            : `Aggiornati ${payload.count ?? 0} match${quotaStr}`;
         }
 
         await loadMatches();
@@ -521,7 +574,7 @@
         setLiveStatus("error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "🔄 Forza Sync Sofa";
+        btn.textContent = "🔄 Forza Sync";
       }
     }
 
@@ -1049,7 +1102,7 @@
       main.style.display = "block";
       footer.style.display = "block";
       document.getElementById("accountLabel").textContent = isAdmin ? "Amministratore" : session.user.email;
-      document.getElementById("adminForceSyncBtn").style.display = isAdmin ? "inline-flex" : "none";
+      document.getElementById("adminSyncControls").style.display = isAdmin ? "inline-flex" : "none";
       document.getElementById("adminRequestsTab").style.display = isAdmin ? "inline-flex" : "none";
 
       await loadMatches();
