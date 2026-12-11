@@ -28,7 +28,7 @@
       min-height: 100vh;
     }
     header {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: auto;
       padding: 22px 20px 14px;
       display: flex;
@@ -93,7 +93,7 @@
       border-radius: 10px; background: #ef4444; color: #fff;
       font-size: 11px; font-weight: 800; line-height: 18px; text-align: center;
     }
-    main { max-width: 1100px; margin: auto; padding: 8px 20px 40px; }
+    main { max-width: 1120px; margin: auto; padding: 8px 20px 44px; }
     .hero { padding: 24px 0 18px; }
     .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
     .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.08; margin: 8px 0; }
@@ -130,11 +130,117 @@
     .section-head span { color: var(--muted); font-size: 12px; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--green2); }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* Vista in primo piano */
+    .spotlight-wrap {
+      margin-bottom: 22px;
+      animation: fadeSpotlight .18s ease-out;
+    }
+    @keyframes fadeSpotlight {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .spotlight-card {
+      background: linear-gradient(155deg, #172e44, #0d1a29);
+      border: 1px solid #3c6244;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(163, 255, 53, 0.12);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .spotlight-card.is-live {
+      border-color: #ef4444;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 0 28px rgba(239, 68, 68, 0.22);
+    }
+    .spotlight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .spotlight-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .spotlight-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid #3b5870;
+      background: #0b1927;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    }
+    .spotlight-close:hover {
+      background: var(--green);
+      border-color: var(--green);
+      color: #081321;
+      transform: scale(1.04);
+    }
+    .spotlight-match {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      margin: 12px 0 6px;
+    }
+    .spotlight-team {
+      font-size: clamp(18px, 3vw, 25px);
+      font-weight: 850;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .spotlight-vs {
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: #091523;
+      border: 1px solid #2b455b;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    /* Griglia compatta partite */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      .spotlight-match { grid-template-columns: 1fr; text-align: center; gap: 8px; }
+      .spotlight-team { text-align: center !important; }
+      .spotlight-vs { justify-self: center; }
+    }
     .card {
       background: linear-gradient(155deg, #14283a, #0e1b2a);
-      border: 1px solid var(--line); border-radius: 18px; padding: 17px; min-width: 0; overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 17px;
+      min-width: 0;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover {
+      border-color: #3f627e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card.is-selected {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(163, 255, 53, 0.25);
     }
     .card.is-live { border-color: #ef4444aa; box-shadow: 0 0 24px #ef444418; }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -165,13 +271,30 @@
       padding: 4px 10px; font-size: 17px; font-weight: 900; letter-spacing: .04em;
       color: var(--green); white-space: nowrap;
     }
+    .score-box.lg { font-size: 22px; padding: 6px 14px; }
     .score-box.live { border-color: #ef4444; color: #fff; }
+    .card-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(145, 164, 184, 0.14);
+    }
     .time { font-size: 12px; color: var(--muted); }
-    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
-    .chip { background: #1c3448; border: 1px solid #2c485c; border-radius: 9px; padding: 6px 9px; font-size: 12px; color: #dce8f2; }
+    .open-hint {
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--green2);
+      white-space: nowrap;
+    }
+
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .chip { background: #1c3448; border: 1px solid #2c485c; border-radius: 9px; padding: 6px 10px; font-size: 12px; color: #dce8f2; }
     .chip b { color: var(--green); }
     .note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
-    .empty { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--muted); }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--muted); cursor: default; }
     .league-heading {
       grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
       margin: 10px 2px 0; padding: 10px 13px; border-left: 3px solid var(--green);
@@ -179,28 +302,31 @@
     }
     .league-heading strong { color: var(--green2); font-size: 14px; }
     .league-heading span { color: var(--muted); font-size: 12px; }
-    .match-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 14px 0 12px; padding-bottom: 2px; }
+
+    .match-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 16px 0 14px; padding-bottom: 4px; }
     .match-tab {
-      flex: 1; white-space: nowrap; background: #0b1927; color: #b9c9d8;
-      border: 1px solid #2b4256; border-radius: 10px; padding: 8px 10px;
+      flex: 1; min-width: max-content; white-space: nowrap; background: #0b1927; color: #b9c9d8;
+      border: 1px solid #2b4256; border-radius: 10px; padding: 9px 12px;
       font-size: 12px; font-weight: 750; cursor: pointer;
     }
     .match-tab.active { background: var(--green); border-color: var(--green); color: #091421; }
     .match-panel[hidden] { display: none; }
     .lineups-wrap { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
     .lineup-box {
-      flex: 1; min-width: 230px; background: #0e1b2a;
-      padding: 12px; border-radius: 10px; border: 1px solid var(--line);
+      flex: 1; min-width: 240px; background: #0b1623;
+      padding: 13px; border-radius: 12px; border: 1px solid var(--line);
     }
     .lineup-list { list-style: none; padding: 0; margin: 8px 0 0; }
     .lineup-item {
       padding: 6px 0; border-bottom: 1px solid #23384b;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px;
     }
+    .lineup-item:last-child { border-bottom: 0; }
     .inc-row {
       padding: 7px 0; border-bottom: 1px solid #23384b;
       display: flex; align-items: center; gap: 8px; font-size: 13px;
     }
+    .inc-row:last-child { border-bottom: 0; }
     .inc-row.away { justify-content: flex-end; text-align: right; }
     .inc-min {
       background: #1c3448; color: var(--green); font-weight: 800;
@@ -227,7 +353,7 @@
       margin-top: 20px; padding: 13px 15px; border: 1px solid #344553;
       border-radius: 13px; color: #a9bac9; font-size: 12px; background: #0c1926;
     }
-    footer { max-width: 1100px; margin: auto; padding: 0 20px 28px; color: #71869a; font-size: 11px; }
+    footer { max-width: 1120px; margin: auto; padding: 0 20px 28px; color: #71869a; font-size: 11px; }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -328,6 +454,7 @@
         <h2 id="sectionTitle">Partite in programma e Live</h2>
         <span id="statusBar"></span>
       </div>
+      <div id="spotlight" class="spotlight-wrap" style="display:none;"></div>
       <div id="content" class="grid"></div>
       <div id="adminPanel" style="display:none;margin-top:14px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;"></div>
     </section>
@@ -364,6 +491,7 @@
     let isAdmin = false;
     let realtimeChannel = null;
     let syncFeedback = "";
+    let selectedMatchId = null;
     const openMatchTabs = {};
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
@@ -697,7 +825,27 @@
       };
     }
 
-    function matchCard(m) {
+    function renderSpotlight(list) {
+      const el = document.getElementById("spotlight");
+      if (!el) return;
+
+      if (!selectedMatchId) {
+        el.style.display = "none";
+        el.innerHTML = "";
+        return;
+      }
+
+      const allDedupe = dedupeMatches(matchesData);
+      const m = list.find((x) => String(x.id) === String(selectedMatchId))
+        || allDedupe.find((x) => String(x.id) === String(selectedMatchId));
+
+      if (!m) {
+        selectedMatchId = null;
+        el.style.display = "none";
+        el.innerHTML = "";
+        return;
+      }
+
       const p = m.prediction || null;
       const o1x2 = p?.oneXTwo || {};
       const dc = p?.doubleChance || {};
@@ -708,9 +856,7 @@
       const stLower = String(m.status || "").toLowerCase();
       const roundNum = p?.round;
       const roundBadge = roundNum ? ` · G.${esc(roundNum)}` : "";
-
-      const defaultTab = started ? "tabellino" : "partita";
-      const activePanel = openMatchTabs[String(m.id)] || defaultTab;
+      const activePanel = openMatchTabs[String(m.id)] || (started ? "tabellino" : "partita");
 
       const statusBadge = live
         ? `<span class="status-badge status-live">LIVE ${esc(p?.liveMinute || "")}</span>`
@@ -720,8 +866,8 @@
 
       const hasScore = m.home_score !== null && m.home_score !== undefined && m.away_score !== null && m.away_score !== undefined;
       const centerDisplay = started && hasScore
-        ? `<div class="score-box ${live ? "live" : ""}">${esc(m.home_score)} - ${esc(m.away_score)}</div>`
-        : `<div class="vs">VS</div>`;
+        ? `<div class="score-box lg ${live ? "live" : ""}">${esc(m.home_score)} - ${esc(m.away_score)}</div>`
+        : `<div class="spotlight-vs">VS</div>`;
 
       const marketsHtml = p
         ? `
@@ -729,27 +875,29 @@
             <span class="chip">1 <b>${pct(o1x2.home)}</b></span>
             <span class="chip">X <b>${pct(o1x2.draw)}</b></span>
             <span class="chip">2 <b>${pct(o1x2.away)}</b></span>
-          </div>
-          <div class="chips" style="margin-top:7px;">
             <span class="chip">Over 2.5 <b>${pct(p.over25)}</b></span>
             <span class="chip">Under 2.5 <b>${pct(p.under25)}</b></span>
             <span class="chip">Gol <b>${pct(p.bothTeamsToScore)}</b></span>
           </div>
-          <div class="note">DC: 1X ${pct(dc["1X"])} · X2 ${pct(dc.X2)} · 12 ${pct(dc["12"])}</div>
-          <div class="note">Gol attesi: ${esc(eg.home ?? "—")}–${esc(eg.away ?? "—")} · Esito: ${esc(p.mostLikelyOutcome ?? "—")} · Score: ${esc(p.likelyScore ?? "—")}</div>
+          <div class="note">Doppia Chance: 1X ${pct(dc["1X"])} · X2 ${pct(dc.X2)} · 12 ${pct(dc["12"])}</div>
+          <div class="note">Gol attesi: ${esc(eg.home ?? "—")}–${esc(eg.away ?? "—")} · Esito più probabile: ${esc(p.mostLikelyOutcome ?? "—")} · Risultato: ${esc(p.likelyScore ?? "—")}</div>
         `
         : `<p class="note">Pronostico non ancora disponibile.</p>`;
 
-      return `
-        <article class="card match-card ${live ? "is-live" : ""}" data-match-id="${esc(m.id)}">
-          <div class="card-top">
-            <div class="league">${esc(m.league)}${roundBadge}</div>
-            ${statusBadge}
+      el.style.display = "block";
+      el.innerHTML = `
+        <article class="spotlight-card ${live ? "is-live" : ""}" data-match-id="${esc(m.id)}">
+          <div class="spotlight-top">
+            <div class="spotlight-kicker">
+              <span>IN PRIMO PIAΝΟ · ${esc(m.league)}${roundBadge}</span>
+              ${statusBadge}
+            </div>
+            <button type="button" class="spotlight-close" id="closeSpotlightBtn" aria-label="Chiudi partita e torna all'elenco" title="Chiudi e torna alle partite">✕</button>
           </div>
-          <div class="match">
-            <div class="team">${esc(m.home)}</div>
+          <div class="spotlight-match">
+            <div class="spotlight-team">${esc(m.home)}</div>
             ${centerDisplay}
-            <div class="team" style="text-align:right;">${esc(m.away)}</div>
+            <div class="spotlight-team" style="text-align:right;">${esc(m.away)}</div>
           </div>
           <div class="time">${fmtDate(m.kickoff)}</div>
 
@@ -777,6 +925,58 @@
       `;
     }
 
+    function matchCard(m) {
+      const p = m.prediction || null;
+      const o1x2 = p?.oneXTwo || {};
+      const live = isMatchLive(m);
+      const started = isMatchStartedOrFinished(m);
+      const stLower = String(m.status || "").toLowerCase();
+      const roundNum = p?.round;
+      const roundBadge = roundNum ? ` · G.${esc(roundNum)}` : "";
+      const isSelected = String(selectedMatchId) === String(m.id);
+
+      const statusBadge = live
+        ? `<span class="status-badge status-live">LIVE ${esc(p?.liveMinute || "")}</span>`
+        : stLower === "finished"
+        ? `<span class="status-badge status-ft">FINALE</span>`
+        : "";
+
+      const hasScore = m.home_score !== null && m.home_score !== undefined && m.away_score !== null && m.away_score !== undefined;
+      const centerDisplay = started && hasScore
+        ? `<div class="score-box ${live ? "live" : ""}">${esc(m.home_score)} - ${esc(m.away_score)}</div>`
+        : `<div class="vs">VS</div>`;
+
+      const quickChips = p && !started
+        ? `
+          <div class="chips">
+            <span class="chip">1 <b>${pct(o1x2.home)}</b></span>
+            <span class="chip">X <b>${pct(o1x2.draw)}</b></span>
+            <span class="chip">2 <b>${pct(o1x2.away)}</b></span>
+            <span class="chip">Over 2.5 <b>${pct(p.over25)}</b></span>
+          </div>
+        `
+        : "";
+
+      return `
+        <article class="card match-card ${live ? "is-live" : ""} ${isSelected ? "is-selected" : ""}" data-match-id="${esc(m.id)}">
+          <div class="card-top">
+            <div class="league">${esc(m.league)}${roundBadge}</div>
+            ${statusBadge}
+          </div>
+          <div class="match">
+            <div class="team">${esc(m.home)}</div>
+            ${centerDisplay}
+            <div class="team" style="text-align:right;">${esc(m.away)}</div>
+          </div>
+          ${quickChips}
+          <div class="card-footer-row">
+            <span class="time">${fmtDate(m.kickoff)}</span>
+            <span class="open-hint">${isSelected ? "In primo piano ↑" : "Apri scheda →"}</span>
+          </div>
+        </article>
+      `;
+    }
+
     function renderGroupedByDay(items) {
       const dayMap = new Map();
       for (const m of items) {
@@ -797,8 +997,12 @@
       const titleEl = document.getElementById("sectionTitle");
       const contentEl = document.getElementById("content");
       const adminPanel = document.getElementById("adminPanel");
+      const spotlightEl = document.getElementById("spotlight");
 
       if (currentTab === "richieste" && isAdmin) {
+        selectedMatchId = null;
+        spotlightEl.style.display = "none";
+        spotlightEl.innerHTML = "";
         titleEl.textContent = "Richieste di registrazione";
         contentEl.innerHTML = "";
         adminPanel.style.display = "block";
@@ -810,7 +1014,10 @@
 
       if (currentTab === "storico") {
         titleEl.textContent = "Storico";
-        const past = dedupeMatches(matchesData).filter((m) => !isActiveOrUpcoming(m) && matchesSelectedDate(m.kickoff));
+        const past = dedupeMatches(matchesData)
+          .filter((m) => !isActiveOrUpcoming(m) && matchesSelectedDate(m.kickoff))
+          .sort((a, b) => new Date(b.kickoff).getTime() - new Date(a.kickoff).getTime());
+        renderSpotlight(past);
         contentEl.innerHTML = past.length
           ? past.map(matchCard).join("")
           : `<div class="card empty">Nessuna partita passata disponibile per questo filtro.</div>`;
@@ -835,6 +1042,8 @@
       const list = selectedLeague
         ? activeList.filter((m) => m.league === selectedLeague.name)
         : activeList;
+
+      renderSpotlight(list);
 
       if (!list.length) {
         contentEl.innerHTML = `<div class="card empty">Nessuna partita disponibile per la data o il campionato selezionato.</div>`;
@@ -1052,9 +1261,25 @@
     });
 
     document.getElementById("content").addEventListener("click", (e) => {
+      const card = e.target.closest(".match-card");
+      if (!card) return;
+      const matchId = card.dataset.matchId;
+      if (!matchId) return;
+      selectedMatchId = String(matchId);
+      render();
+      document.getElementById("spotlight")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("spotlight").addEventListener("click", (e) => {
+      if (e.target.closest("#closeSpotlightBtn")) {
+        selectedMatchId = null;
+        render();
+        return;
+      }
+
       const tabBtn = e.target.closest(".match-tab");
       if (!tabBtn) return;
-      const card = tabBtn.closest(".match-card");
+      const card = tabBtn.closest(".spotlight-card");
       const matchId = card?.dataset.matchId;
       const targetView = tabBtn.dataset.panel;
       if (matchId && targetView) {
@@ -1074,6 +1299,7 @@
 
       if (!session) {
         isAdmin = false;
+        selectedMatchId = null;
         gate.style.display = "block";
         header.style.display = "none";
         main.style.display = "none";
