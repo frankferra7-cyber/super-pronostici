@@ -311,6 +311,184 @@
     }
     .match-tab.active { background: var(--green); border-color: var(--green); color: #091421; }
     .match-panel[hidden] { display: none; }
+
+    /* Campo tattico formazioni */
+    .pitch-section {
+      margin-bottom: 14px;
+    }
+    .pitch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pitch-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pitch-legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+    .pitch-board {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      border-radius: 16px;
+      border: 2px solid rgba(209, 255, 155, 0.35);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(22, 101, 52, 0.42) 0px,
+          rgba(22, 101, 52, 0.42) 54px,
+          rgba(20, 83, 45, 0.42) 54px,
+          rgba(20, 83, 45, 0.42) 108px
+        ),
+        linear-gradient(180deg, #134e2a 0%, #0f3d21 100%);
+      overflow: hidden;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pitch-board::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .pitch-board::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 50%;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .pitch-center-circle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 86px;
+      height: 86px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .pitch-box-top, .pitch-box-bottom {
+      position: absolute;
+      left: 50%;
+      width: 44%;
+      max-width: 240px;
+      height: 56px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .pitch-box-top { top: 10px; border-top: 0; }
+    .pitch-box-bottom { bottom: 10px; border-bottom: 0; }
+
+    .pitch-half {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 8px;
+      min-height: 238px;
+    }
+    .pitch-team-tag {
+      align-self: flex-start;
+      background: rgba(7, 17, 31, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--green2);
+      text-transform: uppercase;
+    }
+    .pitch-row {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pitch-player {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 56px;
+      max-width: 96px;
+      text-align: center;
+    }
+    .pitch-token {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      border: 2px solid #ffffff;
+    }
+    .pitch-token.home {
+      background: #0f2942;
+      color: var(--green);
+      border-color: var(--green);
+    }
+    .pitch-token.away {
+      background: #3b1422;
+      color: #fde68a;
+      border-color: #f59e0b;
+    }
+    .pitch-name {
+      background: rgba(7, 17, 31, 0.84);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 94px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pitch-empty {
+      position: relative;
+      z-index: 1;
+      margin: auto;
+      background: rgba(7, 17, 31, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .lineups-wrap { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
     .lineup-box {
       flex: 1; min-width: 240px; background: #0b1623;
@@ -735,6 +913,133 @@
       }).join("");
     }
 
+    function shortPlayerName(fullName) {
+      const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length <= 1) return parts[0] || "—";
+      return parts[parts.length - 1];
+    }
+
+    function classifyLineZone(posRaw) {
+      const pos = String(posRaw || "").toUpperCase();
+      if (/^(G|GK|POR)$/.test(pos) || /GOALKEEPER|PORTIERE/.test(pos)) return "gk";
+      if (/^(D|DF|CB|LB|RB|WB|DIF|LWB|RWB)$/.test(pos) || /DEFENDER|DIFENSORE/.test(pos)) return "def";
+      if (/^(F|FW|ST|CF|LW|RW|ATT|SS)$/.test(pos) || /FORWARD|STRIKER|ATTACCANTE/.test(pos)) return "fwd";
+      return "mid";
+    }
+
+    function buildFormationRows(lineup, side) {
+      const xi = Array.isArray(lineup?.startXI) ? lineup.startXI.slice(0, 11) : [];
+      if (!xi.length) return [];
+
+      const gk = [];
+      const def = [];
+      const mid = [];
+      const fwd = [];
+
+      xi.forEach((p, idx) => {
+        const zone = idx === 0 ? "gk" : classifyLineZone(p?.pos);
+        if (zone === "gk") gk.push(p);
+        else if (zone === "def") def.push(p);
+        else if (zone === "fwd") fwd.push(p);
+        else mid.push(p);
+      });
+
+      const parsed = String(lineup?.formation || "")
+        .split("-")
+        .map((n) => parseInt(n, 10))
+        .filter((n) => Number.isFinite(n) && n > 0);
+
+      let rows = [];
+      if (parsed.length >= 2) {
+        const outfield = xi.slice(gk.length ? 1 : 0);
+        let cursor = 0;
+        const lines = parsed.map((count) => {
+          const slice = outfield.slice(cursor, cursor + count);
+          cursor += count;
+          return slice;
+        }).filter((l) => l.length > 0);
+        if (cursor < outfield.length && lines.length) {
+          lines[lines.length - 1] = lines[lines.length - 1].concat(outfield.slice(cursor));
+        }
+        rows = gk.length ? [gk, ...lines] : lines;
+      } else {
+        rows = [gk, def, mid, fwd].filter((r) => r.length > 0);
+      }
+
+      // Casa in alto (porta in alto -> GK in alto, attacco verso il centro).
+      // Trasferta in basso (porta in basso -> attacco verso il centro, GK in basso).
+      return side === "home" ? rows : rows.slice().reverse();
+    }
+
+    function renderPitchBoard(homeLineup, awayLineup, homeName, awayName) {
+      const hasHome = Array.isArray(homeLineup?.startXI) && homeLineup.startXI.length > 0;
+      const hasAway = Array.isArray(awayLineup?.startXI) && awayLineup.startXI.length > 0;
+
+      if (!hasHome && !hasAway) {
+        return `
+          <div class="pitch-section">
+            <div class="pitch-board" style="min-height:220px;justify-content:center;">
+              <div class="pitch-center-circle"></div>
+              <div class="pitch-empty">Campo tattico disponibile non appena vengono caricate le formazioni.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const renderHalf = (lineup, fallbackName, side) => {
+        const title = esc(lineup?.teamName || fallbackName);
+        const mod = lineup?.formation ? ` · ${esc(lineup.formation)}` : "";
+        const st = lineup?.isOfficial ? "Ufficiale" : "Probabile";
+        const rows = buildFormationRows(lineup, side);
+
+        if (!rows.length) {
+          return `
+            <div class="pitch-half">
+              <span class="pitch-team-tag">${title}${mod} (${st})</span>
+              <div class="pitch-empty">Formazione non disponibile</div>
+            </div>
+          `;
+        }
+
+        const rowsHtml = rows.map((players) => `
+          <div class="pitch-row">
+            ${players.map((p) => `
+              <div class="pitch-player" title="${esc(p.name)} (${esc(p.pos || "")})">
+                <div class="pitch-token ${side}">${esc(p.number ?? p.pos ?? "•")}</div>
+                <div class="pitch-name">${esc(shortPlayerName(p.name))}</div>
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
+
+        return `
+          <div class="pitch-half">
+            <span class="pitch-team-tag">${title}${mod} · ${st}</span>
+            ${rowsHtml}
+          </div>
+        `;
+      };
+
+      return `
+        <div class="pitch-section">
+          <div class="pitch-header">
+            <span><strong>Campo tattico</strong></span>
+            <span class="pitch-legend">
+              <span><i class="pitch-legend-dot" style="background:var(--green);"></i>${esc(homeName)}</span>
+              <span><i class="pitch-legend-dot" style="background:#f59e0b;"></i>${esc(awayName)}</span>
+            </span>
+          </div>
+          <div class="pitch-board">
+            <div class="pitch-center-circle"></div>
+            <div class="pitch-box-top"></div>
+            <div class="pitch-box-bottom"></div>
+            ${renderHalf(homeLineup, homeName, "home")}
+            ${renderHalf(awayLineup, awayName, "away")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderTeamLineup(lineup, teamName) {
       if (!lineup || !Array.isArray(lineup.startXI) || lineup.startXI.length === 0) {
         return `<div class="lineup-box"><strong>${esc(teamName)}</strong><p class="note">In attesa delle formazioni</p></div>`;
@@ -913,6 +1218,7 @@
           <div class="match-panel" data-view="tabellino" ${activePanel === "tabellino" ? "" : "hidden"}>${renderIncidents(m)}</div>
           <div class="match-panel" data-view="partita" ${activePanel === "partita" ? "" : "hidden"}>${marketsHtml}</div>
           <div class="match-panel" data-view="formazioni" ${activePanel === "formazioni" ? "" : "hidden"}>
+            ${renderPitchBoard(m.home_lineup, m.away_lineup, m.home, m.away)}
             <div class="lineups-wrap">
               ${renderTeamLineup(m.home_lineup, m.home)}
               ${renderTeamLineup(m.away_lineup, m.away)}
