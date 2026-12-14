@@ -1037,8 +1037,8 @@
       if (Array.isArray(m.prediction?.incidents) && m.prediction.incidents.length) score += 15;
       if (Array.isArray(m.home_lineup?.startXI)) score += m.home_lineup.startXI.length;
       if (Array.isArray(m.away_lineup?.startXI)) score += m.away_lineup.startXI.length;
-      if (m.home_lineup?.isOfficial) score += 25;
-      if (m.away_lineup?.isOfficial) score += 25;
+      if (isLineupOfficial(m.home_lineup)) score += 25;
+      if (isLineupOfficial(m.away_lineup)) score += 25;
       return score;
     }
 
@@ -1239,7 +1239,7 @@
       const renderHalf = (lineup, fallbackName, side) => {
         const title = esc(lineup?.teamName || fallbackName);
         const mod = lineup?.formation ? ` · ${esc(lineup.formation)}` : "";
-        const st = lineup?.isOfficial ? "Ufficiale" : "Probabile";
+        const st = isLineupOfficial(lineup) ? "Ufficiale" : "Probabile";
         const rows = buildFormationRows(lineup, side);
 
         if (!rows.length) {
@@ -1290,12 +1290,20 @@
       `;
     }
 
+    function isLineupOfficial(lineup) {
+      if (!lineup || typeof lineup !== "object") return false;
+      if (lineup.isOfficial === true || lineup.isOfficial === 1) return true;
+      const val = String(lineup.isOfficial ?? lineup.lineupStatus ?? lineup.type ?? "").toLowerCase().trim();
+      return val === "true" || val === "official" || val === "ufficiale" || val === "confirmed";
+    }
+
     function renderTeamLineup(lineup, teamName) {
       if (!lineup || !Array.isArray(lineup.startXI) || lineup.startXI.length === 0) {
         return `<div class="lineup-box"><strong>${esc(teamName)}</strong><p class="note">In attesa delle formazioni</p></div>`;
       }
-      const badgeText = lineup.isOfficial ? "UFFICIALE" : "PROBABILE";
-      const badgeBg = lineup.isOfficial ? "#16a34a" : "#d97706";
+      const official = isLineupOfficial(lineup);
+      const badgeText = official ? "UFFICIALE" : "PROBABILE";
+      const badgeBg = official ? "#16a34a" : "#d97706";
       const items = lineup.startXI.map((p) => `
         <li class="lineup-item">
           <span><b style="color:var(--green);">${esc(p.pos || "—")}</b> ${esc(p.name)}</span>
