@@ -651,5 +651,83 @@
 
     render();
   </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      if (!window.supabase || typeof SUPABASE_URL === "undefined" || typeof SUPABASE_KEY === "undefined") return;
+      const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      function normalizeDbMatch(row) {
+        if (!row) return null;
+        const homeLineup = row.home_lineup ?? row.lineups?.home ?? null;
+        const awayLineup = row.away_lineup ?? row.lineups?.away ?? null;
+        return {
+          ...row,
+          id: String(row.id ?? row.match_id ?? ""),
+          league: row.league ?? row.competition ?? "Altro",
+          kickoff: row.kickoff ?? row.start_time ?? new Date().toISOString(),
+          status: row.status ?? "notstarted",
+          home_team: row.home_team ?? row.home ?? "",
+          away_team: row.away_team ?? row.away ?? "",
+          home_score: row.home_score ?? null,
+          away_score: row.away_score ?? null,
+          home_lineup: homeLineup,
+          away_lineup: awayLineup,
+          prediction: row.prediction ?? {},
+          player_stats: row.player_stats ?? {},
+        };
+      }
+
+      async function syncMatchesFromSupabase(reason = "sync") {
+        try {
+          const { data, error } = await sbClient
+            .from("matches")
+            .select("*")
+            .order("kickoff", { ascending: true });
+
+          if (error || !Array.isArray(data) || !data.length) return;
+
+          const normalized = data.map(normalizeDbMatch).filter((m) => m && m.id && m.home_team && m.away_team);
+          if (!normalized.length) return;
+
+          if (Array.isArray(window.MATCHES_DATA)) {
+            window.MATCHES_DATA.splice(0, window.MATCHES_DATA.length, ...normalized);
+          } else {
+            window.MATCHES_DATA = normalized;
+          }
+
+          if (typeof render === "function") {
+            render();
+          }
+        } catch (_err) {
+          // Mantiene i dati già presenti in caso di errore temporaneo di rete
+        }
+      }
+
+      // Caricamento iniziale e sottoscrizione Realtime su tutte le modifiche (INSERT, UPDATE, DELETE)
+      syncMatchesFromSupabase("initial");
+
+      sbClient
+        .channel("broadcast-matches-lineups-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "matches" }, () => {
+          syncMatchesFromSupabase("realtime");
+        })
+        .subscribe();
+
+      // Polling di sicurezza ogni 45s per coprire eventuali eventi non catturati dal socket
+      setInterval(() => {
+        if (document.visibilityState === "visible") {
+          syncMatchesFromSupabase("poll");
+        }
+      }, 45000);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          syncMatchesFromSupabase("focus");
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
