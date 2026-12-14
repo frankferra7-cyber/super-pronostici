@@ -135,11 +135,19 @@
 
     function makeKickoffIso(dayOffset, hour, minute) {
       const now = new Date();
-      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset, hour, minute, 0, 0);
+      const target = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + dayOffset,
+        hour,
+        minute,
+        0,
+        0
+      );
       return target.toISOString();
     }
 
-    let MATCHES_DATA = [
+    const MATCHES_DATA = [
       {
         id: "ls_1094821",
         league: "Serie A",
@@ -209,15 +217,20 @@
             { name: "M. Retegui", team: "Atalanta", prob: "34%" },
             { name: "M. Thuram", team: "Inter", prob: "32%" },
             { name: "A. Lookman", team: "Atalanta", prob: "29%" },
+            { name: "H. Çalhanoğlu", team: "Inter", prob: "22%" },
           ],
           tiri: [
             { name: "L. Martínez", team: "Inter", prob: "66%" },
             { name: "A. Lookman", team: "Atalanta", prob: "58%" },
             { name: "M. Retegui", team: "Atalanta", prob: "54%" },
+            { name: "M. Thuram", team: "Inter", prob: "51%" },
+            { name: "F. Dimarco", team: "Inter", prob: "44%" },
           ],
           ammoniti: [
             { name: "M. de Roon", team: "Atalanta", prob: "31%" },
             { name: "N. Barella", team: "Inter", prob: "27%" },
+            { name: "S. Kolašinac", team: "Atalanta", prob: "25%" },
+            { name: "D. Dumfries", team: "Inter", prob: "21%" },
           ],
         },
       },
@@ -275,6 +288,8 @@
           expectedGoals: { home: 1.56, away: 1.38 },
           mostLikelyOutcome: "1",
           likelyScore: "2-1",
+          liveMinute: null,
+          statusDesc: null,
           incidents: [],
         },
         player_stats: {
@@ -282,20 +297,396 @@
             { name: "M. Salah", team: "Liverpool", prob: "39%" },
             { name: "B. Saka", team: "Arsenal", prob: "35%" },
             { name: "K. Havertz", team: "Arsenal", prob: "28%" },
+            { name: "D. Núñez", team: "Liverpool", prob: "27%" },
           ],
           tiri: [
             { name: "B. Saka", team: "Arsenal", prob: "62%" },
             { name: "M. Salah", team: "Liverpool", prob: "60%" },
+            { name: "M. Ødegaard", team: "Arsenal", prob: "49%" },
+            { name: "L. Díaz", team: "Liverpool", prob: "46%" },
           ],
           ammoniti: [
             { name: "D. Rice", team: "Arsenal", prob: "26%" },
             { name: "A. Mac Allister", team: "Liverpool", prob: "25%" },
+            { name: "T. Partey", team: "Arsenal", prob: "24%" },
+          ],
+        },
+      },
+      {
+        id: "ls_1094830",
+        league: "La Liga",
+        kickoff: makeKickoffIso(0, 21, 0),
+        status: "notstarted",
+        home_team: "Real Madrid",
+        away_team: "Athletic Club",
+        home_score: null,
+        away_score: null,
+        home_lineup: {
+          teamName: "Real Madrid",
+          formation: "4-3-3",
+          isOfficial: false,
+          startXI: [
+            { name: "T. Courtois", pos: "GK", number: 1 },
+            { name: "L. Vázquez", pos: "RB", number: 17 },
+            { name: "A. Rüdiger", pos: "CB", number: 22 },
+            { name: "R. Asencio", pos: "CB", number: 35 },
+            { name: "F. Mendy", pos: "LB", number: 23 },
+            { name: "F. Valverde", pos: "CM", number: 8 },
+            { name: "E. Camavinga", pos: "CDM", number: 6 },
+            { name: "J. Bellingham", pos: "CM", number: 5 },
+            { name: "Rodrygo", pos: "RW", number: 11 },
+            { name: "K. Mbappé", pos: "ST", number: 9 },
+            { name: "Vinícius Jr.", pos: "LW", number: 7 },
+          ],
+        },
+        away_lineup: {
+          teamName: "Athletic Club",
+          formation: "4-2-3-1",
+          isOfficial: false,
+          startXI: [
+            { name: "U. Simón", pos: "GK", number: 1 },
+            { name: "A. Gorosabel", pos: "RB", number: 2 },
+            { name: "D. Vivian", pos: "CB", number: 3 },
+            { name: "Y. Álvarez", pos: "CB", number: 5 },
+            { name: "Y. Berchiche", pos: "LB", number: 17 },
+            { name: "I. Ruiz de Galarreta", pos: "CDM", number: 16 },
+            { name: "M. Jauregizar", pos: "CDM", number: 18 },
+            { name: "I. Williams", pos: "RW", number: 9 },
+            { name: "O. Sancet", pos: "CAM", number: 8 },
+            { name: "N. Williams", pos: "LW", number: 11 },
+            { name: "G. Guruzeta", pos: "ST", number: 12 },
+          ],
+        },
+        prediction: {
+          oneXTwo: { home: 61, draw: 22, away: 17 },
+          over25: 59,
+          under25: 41,
+          bothTeamsToScore: 53,
+          doubleChance: { "1X": 83, X2: 39, "12": 78 },
+          expectedGoals: { home: 1.92, away: 0.96 },
+          mostLikelyOutcome: "1",
+          likelyScore: "2-0",
+          liveMinute: null,
+          statusDesc: null,
+          incidents: [],
+        },
+        player_stats: {
+          marcatori: [
+            { name: "K. Mbappé", team: "Real Madrid", prob: "47%" },
+            { name: "Vinícius Jr.", team: "Real Madrid", prob: "37%" },
+            { name: "J. Bellingham", team: "Real Madrid", prob: "31%" },
+            { name: "O. Sancet", team: "Athletic Club", prob: "21%" },
+          ],
+          tiri: [
+            { name: "K. Mbappé", team: "Real Madrid", prob: "69%" },
+            { name: "Vinícius Jr.", team: "Real Madrid", prob: "61%" },
+            { name: "N. Williams", team: "Athletic Club", prob: "45%" },
+          ],
+          ammoniti: [
+            { name: "E. Camavinga", team: "Real Madrid", prob: "27%" },
+            { name: "Y. Berchiche", team: "Athletic Club", prob: "29%" },
+            { name: "D. Vivian", team: "Athletic Club", prob: "24%" },
+          ],
+        },
+      },
+      {
+        id: "ls_1094840",
+        league: "Bundesliga",
+        kickoff: makeKickoffIso(1, 15, 30),
+        status: "notstarted",
+        home_team: "Bayern München",
+        away_team: "RB Leipzig",
+        home_score: null,
+        away_score: null,
+        home_lineup: {
+          teamName: "Bayern München",
+          formation: "4-2-3-1",
+          isOfficial: false,
+          startXI: [
+            { name: "M. Neuer", pos: "GK", number: 1 },
+            { name: "K. Laimer", pos: "RB", number: 27 },
+            { name: "D. Upamecano", pos: "CB", number: 2 },
+            { name: "Kim Min-jae", pos: "CB", number: 3 },
+            { name: "A. Davies", pos: "LB", number: 19 },
+            { name: "J. Kimmich", pos: "CDM", number: 6 },
+            { name: "L. Goretzka", pos: "CDM", number: 8 },
+            { name: "M. Olise", pos: "RW", number: 17 },
+            { name: "J. Musiala", pos: "CAM", number: 42 },
+            { name: "L. Sané", pos: "LW", number: 10 },
+            { name: "H. Kane", pos: "ST", number: 9 },
+          ],
+        },
+        away_lineup: {
+          teamName: "RB Leipzig",
+          formation: "4-4-2",
+          isOfficial: false,
+          startXI: [
+            { name: "P. Gulácsi", pos: "GK", number: 1 },
+            { name: "B. Henrichs", pos: "RB", number: 39 },
+            { name: "W. Orbán", pos: "CB", number: 4 },
+            { name: "C. Lukeba", pos: "CB", number: 23 },
+            { name: "D. Raum", pos: "LB", number: 22 },
+            { name: "A. Haidara", pos: "RM", number: 8 },
+            { name: "X. Schlager", pos: "CM", number: 24 },
+            { name: "N. Seiwald", pos: "CM", number: 13 },
+            { name: "A. Nusa", pos: "LM", number: 7 },
+            { name: "L. Openda", pos: "ST", number: 11 },
+            { name: "B. Šeško", pos: "ST", number: 30 },
+          ],
+        },
+        prediction: {
+          oneXTwo: { home: 63, draw: 20, away: 17 },
+          over25: 71,
+          under25: 29,
+          bothTeamsToScore: 60,
+          doubleChance: { "1X": 83, X2: 37, "12": 80 },
+          expectedGoals: { home: 2.15, away: 1.18 },
+          mostLikelyOutcome: "1",
+          likelyScore: "3-1",
+          liveMinute: null,
+          statusDesc: null,
+          incidents: [],
+        },
+        player_stats: {
+          marcatori: [
+            { name: "H. Kane", team: "Bayern München", prob: "52%" },
+            { name: "J. Musiala", team: "Bayern München", prob: "36%" },
+            { name: "L. Openda", team: "RB Leipzig", prob: "28%" },
+            { name: "M. Olise", team: "Bayern München", prob: "27%" },
+          ],
+          tiri: [
+            { name: "H. Kane", team: "Bayern München", prob: "74%" },
+            { name: "J. Musiala", team: "Bayern München", prob: "59%" },
+            { name: "B. Šeško", team: "RB Leipzig", prob: "48%" },
+          ],
+          ammoniti: [
+            { name: "L. Goretzka", team: "Bayern München", prob: "22%" },
+            { name: "W. Orbán", team: "RB Leipzig", prob: "26%" },
+          ],
+        },
+      },
+      {
+        id: "ls_1094850",
+        league: "Ligue 1",
+        kickoff: makeKickoffIso(1, 21, 0),
+        status: "notstarted",
+        home_team: "Paris Saint-Germain",
+        away_team: "Olympique Lyonnais",
+        home_score: null,
+        away_score: null,
+        home_lineup: {
+          teamName: "Paris Saint-Germain",
+          formation: "4-3-3",
+          isOfficial: false,
+          startXI: [
+            { name: "G. Donnarumma", pos: "GK", number: 99 },
+            { name: "A. Hakimi", pos: "RB", number: 2 },
+            { name: "Marquinhos", pos: "CB", number: 5 },
+            { name: "W. Pacho", pos: "CB", number: 51 },
+            { name: "N. Mendes", pos: "LB", number: 25 },
+            { name: "J. Neves", pos: "CM", number: 87 },
+            { name: "Vitinha", pos: "CDM", number: 17 },
+            { name: "F. Ruiz", pos: "CM", number: 8 },
+            { name: "O. Dembélé", pos: "RW", number: 10 },
+            { name: "G. Ramos", pos: "ST", number: 9 },
+            { name: "B. Barcola", pos: "LW", number: 29 },
+          ],
+        },
+        away_lineup: null,
+        prediction: {
+          oneXTwo: { home: 65, draw: 20, away: 15 },
+          over25: 66,
+          under25: 34,
+          bothTeamsToScore: 55,
+          doubleChance: { "1X": 85, X2: 35, "12": 80 },
+          expectedGoals: { home: 2.08, away: 1.02 },
+          mostLikelyOutcome: "1",
+          likelyScore: "2-0",
+          liveMinute: null,
+          statusDesc: null,
+          incidents: [],
+        },
+        player_stats: {
+          marcatori: [
+            { name: "G. Ramos", team: "Paris Saint-Germain", prob: "42%" },
+            { name: "B. Barcola", team: "Paris Saint-Germain", prob: "35%" },
+            { name: "O. Dembélé", team: "Paris Saint-Germain", prob: "31%" },
+          ],
+          tiri: [
+            { name: "O. Dembélé", team: "Paris Saint-Germain", prob: "63%" },
+            { name: "B. Barcola", team: "Paris Saint-Germain", prob: "57%" },
+            { name: "G. Ramos", team: "Paris Saint-Germain", prob: "55%" },
+          ],
+          ammoniti: [
+            { name: "M. Ugarte / J. Neves", team: "Paris Saint-Germain", prob: "21%" },
+            { name: "A. Hakimi", team: "Paris Saint-Germain", prob: "19%" },
+          ],
+        },
+      },
+      {
+        id: "ls_1094860",
+        league: "Champions League",
+        kickoff: makeKickoffIso(2, 21, 0),
+        status: "notstarted",
+        home_team: "Borussia Dortmund",
+        away_team: "Barcelona",
+        home_score: null,
+        away_score: null,
+        home_lineup: {
+          teamName: "Borussia Dortmund",
+          formation: "4-2-3-1",
+          isOfficial: false,
+          startXI: [
+            { name: "G. Kobel", pos: "GK", number: 1 },
+            { name: "J. Ryerson", pos: "RB", number: 26 },
+            { name: "N. Schlotterbeck", pos: "CB", number: 4 },
+            { name: "E. Can", pos: "CB", number: 23 },
+            { name: "R. Bensebaini", pos: "LB", number: 5 },
+            { name: "P. Groß", pos: "CDM", number: 13 },
+            { name: "F. Nmecha", pos: "CDM", number: 8 },
+            { name: "D. Malen", pos: "RW", number: 21 },
+            { name: "J. Brandt", pos: "CAM", number: 10 },
+            { name: "J. Bynoe-Gittens", pos: "LW", number: 43 },
+            { name: "S. Guirassy", pos: "ST", number: 9 },
+          ],
+        },
+        away_lineup: {
+          teamName: "Barcelona",
+          formation: "4-3-3",
+          isOfficial: false,
+          startXI: [
+            { name: "I. Peña", pos: "GK", number: 13 },
+            { name: "J. Koundé", pos: "RB", number: 23 },
+            { name: "P. Cubarsí", pos: "CB", number: 2 },
+            { name: "Í. Martínez", pos: "CB", number: 5 },
+            { name: "A. Balde", pos: "LB", number: 3 },
+            { name: "M. Casadó", pos: "CDM", number: 17 },
+            { name: "Pedri", pos: "CM", number: 8 },
+            { name: "Dani Olmo", pos: "CM", number: 20 },
+            { name: "L. Yamal", pos: "RW", number: 19 },
+            { name: "R. Lewandowski", pos: "ST", number: 9 },
+            { name: "Raphinha", pos: "LW", number: 11 },
+          ],
+        },
+        prediction: {
+          oneXTwo: { home: 31, draw: 26, away: 43 },
+          over25: 68,
+          under25: 32,
+          bothTeamsToScore: 67,
+          doubleChance: { "1X": 57, X2: 69, "12": 74 },
+          expectedGoals: { home: 1.44, away: 1.72 },
+          mostLikelyOutcome: "2",
+          likelyScore: "1-2",
+          liveMinute: null,
+          statusDesc: null,
+          incidents: [],
+        },
+        player_stats: {
+          marcatori: [
+            { name: "R. Lewandowski", team: "Barcelona", prob: "43%" },
+            { name: "S. Guirassy", team: "Borussia Dortmund", prob: "36%" },
+            { name: "Raphinha", team: "Barcelona", prob: "31%" },
+            { name: "L. Yamal", team: "Barcelona", prob: "27%" },
+          ],
+          tiri: [
+            { name: "R. Lewandowski", team: "Barcelona", prob: "65%" },
+            { name: "S. Guirassy", team: "Borussia Dortmund", prob: "58%" },
+            { name: "L. Yamal", team: "Barcelona", prob: "56%" },
+          ],
+          ammoniti: [
+            { name: "E. Can", team: "Borussia Dortmund", prob: "28%" },
+            { name: "M. Casadó", team: "Barcelona", prob: "24%" },
+          ],
+        },
+      },
+      {
+        id: "ls_1094870",
+        league: "Serie A",
+        kickoff: makeKickoffIso(2, 18, 30),
+        status: "notstarted",
+        home_team: "Napoli",
+        away_team: "Milan",
+        home_score: null,
+        away_score: null,
+        home_lineup: {
+          teamName: "Napoli",
+          formation: "4-3-3",
+          isOfficial: false,
+          startXI: [
+            { name: "A. Meret", pos: "GK", number: 1 },
+            { name: "G. Di Lorenzo", pos: "RB", number: 22 },
+            { name: "A. Rrahmani", pos: "CB", number: 13 },
+            { name: "A. Buongiorno", pos: "CB", number: 4 },
+            { name: "M. Olivera", pos: "LB", number: 17 },
+            { name: "A. Zambo Anguissa", pos: "CM", number: 99 },
+            { name: "S. Lobotka", pos: "CDM", number: 68 },
+            { name: "S. McTominay", pos: "CM", number: 8 },
+            { name: "M. Politano", pos: "RW", number: 21 },
+            { name: "R. Lukaku", pos: "ST", number: 11 },
+            { name: "K. Kvaratskhelia", pos: "LW", number: 77 },
+          ],
+        },
+        away_lineup: {
+          teamName: "Milan",
+          formation: "4-2-3-1",
+          isOfficial: false,
+          startXI: [
+            { name: "M. Maignan", pos: "GK", number: 16 },
+            { name: "E. Royal", pos: "RB", number: 22 },
+            { name: "M. Gabbia", pos: "CB", number: 46 },
+            { name: "F. Tomori", pos: "CB", number: 23 },
+            { name: "T. Hernández", pos: "LB", number: 19 },
+            { name: "Y. Fofana", pos: "CDM", number: 29 },
+            { name: "T. Reijnders", pos: "CDM", number: 14 },
+            { name: "S. Chukwueze", pos: "RW", number: 21 },
+            { name: "C. Pulisic", pos: "CAM", number: 11 },
+            { name: "R. Leão", pos: "LW", number: 10 },
+            { name: "Á. Morata", pos: "ST", number: 7 },
+          ],
+        },
+        prediction: {
+          oneXTwo: { home: 44, draw: 29, away: 27 },
+          over25: 54,
+          under25: 46,
+          bothTeamsToScore: 57,
+          doubleChance: { "1X": 73, X2: 56, "12": 71 },
+          expectedGoals: { home: 1.51, away: 1.15 },
+          mostLikelyOutcome: "1",
+          likelyScore: "1-0",
+          liveMinute: null,
+          statusDesc: null,
+          incidents: [],
+        },
+        player_stats: {
+          marcatori: [
+            { name: "R. Lukaku", team: "Napoli", prob: "34%" },
+            { name: "K. Kvaratskhelia", team: "Napoli", prob: "30%" },
+            { name: "C. Pulisic", team: "Milan", prob: "26%" },
+            { name: "R. Leão", team: "Milan", prob: "24%" },
+          ],
+          tiri: [
+            { name: "K. Kvaratskhelia", team: "Napoli", prob: "57%" },
+            { name: "R. Leão", team: "Milan", prob: "52%" },
+            { name: "C. Pulisic", team: "Milan", prob: "48%" },
+          ],
+          ammoniti: [
+            { name: "T. Hernández", team: "Milan", prob: "29%" },
+            { name: "A. Zambo Anguissa", team: "Napoli", prob: "26%" },
           ],
         },
       },
     ];
 
-    const LEAGUES = ["Tutti", "Serie A", "Premier League", "La Liga", "Bundesliga", "Ligue 1", "Champions League"];
+    const LEAGUES = [
+      "Tutti",
+      "Serie A",
+      "Premier League",
+      "La Liga",
+      "Bundesliga",
+      "Ligue 1",
+      "Champions League",
+    ];
+
     const STATUS_FILTERS = [
       { id: "all", label: "Tutte" },
       { id: "live", label: "Live" },
@@ -311,27 +702,45 @@
       pitchTeam: "home",
     };
 
-    function escapeHtml(value) {
-      return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
     function hasLineups(match) {
-      return (Array.isArray(match?.home_lineup?.startXI) && match.home_lineup.startXI.length > 0) ||
-             (Array.isArray(match?.away_lineup?.startXI) && match.away_lineup.startXI.length > 0);
+      const hCount = Array.isArray(match?.home_lineup?.startXI) ? match.home_lineup.startXI.length : 0;
+      const aCount = Array.isArray(match?.away_lineup?.startXI) ? match.away_lineup.startXI.length : 0;
+      return hCount > 0 || aCount > 0;
     }
 
     function getLineupBadgeInfo(match) {
       const hOff = Boolean(match?.home_lineup?.isOfficial);
       const aOff = Boolean(match?.away_lineup?.isOfficial);
-      if (hOff && aOff) return { label: "Ufficiali", classes: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" };
-      if (hOff || aOff) return { label: "Ufficiali / Probabili", classes: "bg-emerald-500/10 text-emerald-200 border-emerald-500/25" };
-      if (hasLineups(match)) return { label: "Probabili", classes: "bg-amber-500/15 text-amber-300 border-amber-500/30" };
-      return { label: "In attesa", classes: "bg-slate-700/40 text-slate-400 border-slate-600/40" };
+      if (hOff && aOff) {
+        return {
+          label: "Ufficiali",
+          classes: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        };
+      }
+      if (hOff || aOff) {
+        return {
+          label: "Ufficiali / Probabili",
+          classes: "bg-emerald-500/10 text-emerald-200 border-emerald-500/25",
+        };
+      }
+      if (hasLineups(match)) {
+        return {
+          label: "Probabili",
+          classes: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        };
+      }
+      return {
+        label: "In attesa",
+        classes: "bg-slate-700/40 text-slate-400 border-slate-600/40",
+      };
     }
 
     function formatLocalDayKey(isoStr) {
       const d = new Date(isoStr);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
     }
 
     function formatLocalDayHeading(isoStr) {
@@ -341,30 +750,55 @@
       const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
       const tomorrowKey = formatLocalDayKey(tomorrow.toISOString());
       const key = formatLocalDayKey(isoStr);
-      const formatted = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long" }).format(d);
-      const cap = formatted.charAt(0).toUpperCase() + formatted.slice(1);
-      if (key === todayKey) return `Oggi · ${cap}`;
-      if (key === tomorrowKey) return `Domani · ${cap}`;
-      return cap;
+
+      const formatted = new Intl.DateTimeFormat("it-IT", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      }).format(d);
+
+      const capitalized = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+
+      if (key === todayKey) return `Oggi · ${capitalized}`;
+      if (key === tomorrowKey) return `Domani · ${capitalized}`;
+      return capitalized;
     }
 
     function formatLocalKickoffTime(isoStr) {
-      return new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" }).format(new Date(isoStr));
+      const d = new Date(isoStr);
+      return new Intl.DateTimeFormat("it-IT", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(d);
     }
 
     function getFilteredAndGroupedMatches() {
       const filtered = MATCHES_DATA.filter((m) => {
-        if (state.selectedLeague !== "Tutti" && m.league !== state.selectedLeague) return false;
-        if (state.selectedStatusFilter === "live" && m.status !== "inprogress") return false;
-        if (state.selectedStatusFilter === "lineups" && !hasLineups(m)) return false;
+        if (state.selectedLeague !== "Tutti" && m.league !== state.selectedLeague) {
+          return false;
+        }
+        if (state.selectedStatusFilter === "live" && m.status !== "inprogress") {
+          return false;
+        }
+        if (state.selectedStatusFilter === "lineups" && !hasLineups(m)) {
+          return false;
+        }
         return true;
       });
+
       const groupsMap = new Map();
       for (const m of filtered) {
         const dayKey = formatLocalDayKey(m.kickoff);
-        if (!groupsMap.has(dayKey)) groupsMap.set(dayKey, { dayKey, heading: formatLocalDayHeading(m.kickoff), matches: [] });
+        if (!groupsMap.has(dayKey)) {
+          groupsMap.set(dayKey, {
+            dayKey,
+            heading: formatLocalDayHeading(m.kickoff),
+            matches: [],
+          });
+        }
         groupsMap.get(dayKey).matches.push(m);
       }
+
       const groups = Array.from(groupsMap.values()).sort((a, b) => a.dayKey.localeCompare(b.dayKey));
       for (const g of groups) {
         g.matches.sort((a, b) => {
@@ -374,10 +808,12 @@
           return new Date(a.kickoff).getTime() - new Date(b.kickoff).getTime();
         });
       }
+
       return groups;
     }
 
     function getSelectedMatch() {
+      if (!state.selectedMatchId) return null;
       return MATCHES_DATA.find((m) => m.id === state.selectedMatchId) || null;
     }
 
@@ -401,8 +837,17 @@
       render();
     }
 
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderHeader() {
       const liveCount = MATCHES_DATA.filter((m) => m.status === "inprogress").length;
+
       return `
         <header class="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0B0F17]/95 backdrop-blur-md">
           <div class="mx-auto max-w-6xl px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
@@ -650,84 +1095,6 @@
     }
 
     render();
-  </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    (function () {
-      if (!window.supabase || typeof SUPABASE_URL === "undefined" || typeof SUPABASE_KEY === "undefined") return;
-      const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-      function normalizeDbMatch(row) {
-        if (!row) return null;
-        const homeLineup = row.home_lineup ?? row.lineups?.home ?? null;
-        const awayLineup = row.away_lineup ?? row.lineups?.away ?? null;
-        return {
-          ...row,
-          id: String(row.id ?? row.match_id ?? ""),
-          league: row.league ?? row.competition ?? "Altro",
-          kickoff: row.kickoff ?? row.start_time ?? new Date().toISOString(),
-          status: row.status ?? "notstarted",
-          home_team: row.home_team ?? row.home ?? "",
-          away_team: row.away_team ?? row.away ?? "",
-          home_score: row.home_score ?? null,
-          away_score: row.away_score ?? null,
-          home_lineup: homeLineup,
-          away_lineup: awayLineup,
-          prediction: row.prediction ?? {},
-          player_stats: row.player_stats ?? {},
-        };
-      }
-
-      async function syncMatchesFromSupabase(reason = "sync") {
-        try {
-          const { data, error } = await sbClient
-            .from("matches")
-            .select("*")
-            .order("kickoff", { ascending: true });
-
-          if (error || !Array.isArray(data) || !data.length) return;
-
-          const normalized = data.map(normalizeDbMatch).filter((m) => m && m.id && m.home_team && m.away_team);
-          if (!normalized.length) return;
-
-          if (Array.isArray(window.MATCHES_DATA)) {
-            window.MATCHES_DATA.splice(0, window.MATCHES_DATA.length, ...normalized);
-          } else {
-            window.MATCHES_DATA = normalized;
-          }
-
-          if (typeof render === "function") {
-            render();
-          }
-        } catch (_err) {
-          // Mantiene i dati già presenti in caso di errore temporaneo di rete
-        }
-      }
-
-      // Caricamento iniziale e sottoscrizione Realtime su tutte le modifiche (INSERT, UPDATE, DELETE)
-      syncMatchesFromSupabase("initial");
-
-      sbClient
-        .channel("broadcast-matches-lineups-live")
-        .on("postgres_changes", { event: "*", schema: "public", table: "matches" }, () => {
-          syncMatchesFromSupabase("realtime");
-        })
-        .subscribe();
-
-      // Polling di sicurezza ogni 45s per coprire eventuali eventi non catturati dal socket
-      setInterval(() => {
-        if (document.visibilityState === "visible") {
-          syncMatchesFromSupabase("poll");
-        }
-      }, 45000);
-
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
-          syncMatchesFromSupabase("focus");
-        }
-      });
-    })();
   </script>
 </body>
 </html>
