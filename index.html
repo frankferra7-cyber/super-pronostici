@@ -139,163 +139,10 @@
       return target.toISOString();
     }
 
-    let MATCHES_DATA = [
-      {
-        id: "ls_1094821",
-        league: "Serie A",
-        kickoff: makeKickoffIso(0, 20, 45),
-        status: "inprogress",
-        home_team: "Inter",
-        away_team: "Atalanta",
-        home_score: 2,
-        away_score: 1,
-        home_lineup: {
-          teamName: "Inter",
-          formation: "3-5-2",
-          isOfficial: true,
-          startXI: [
-            { name: "Y. Sommer", pos: "GK", number: 1 },
-            { name: "Y. Bisseck", pos: "CB", number: 31 },
-            { name: "S. de Vrij", pos: "CB", number: 6 },
-            { name: "A. Bastoni", pos: "CB", number: 95 },
-            { name: "D. Dumfries", pos: "RM", number: 2 },
-            { name: "N. Barella", pos: "CM", number: 23 },
-            { name: "H. Çalhanoğlu", pos: "CDM", number: 20 },
-            { name: "H. Mkhitaryan", pos: "CM", number: 22 },
-            { name: "F. Dimarco", pos: "LM", number: 32 },
-            { name: "M. Thuram", pos: "ST", number: 9 },
-            { name: "L. Martínez", pos: "ST", number: 10 },
-          ],
-        },
-        away_lineup: {
-          teamName: "Atalanta",
-          formation: "3-4-2-1",
-          isOfficial: true,
-          startXI: [
-            { name: "M. Carnesecchi", pos: "GK", number: 29 },
-            { name: "O. Kossounou", pos: "CB", number: 3 },
-            { name: "I. Hien", pos: "CB", number: 4 },
-            { name: "S. Kolašinac", pos: "CB", number: 23 },
-            { name: "R. Bellanova", pos: "RM", number: 16 },
-            { name: "Éderson", pos: "CM", number: 13 },
-            { name: "M. de Roon", pos: "CM", number: 15 },
-            { name: "D. Zappacosta", pos: "LM", number: 77 },
-            { name: "M. Pašalić", pos: "CAM", number: 8 },
-            { name: "A. Lookman", pos: "CAM", number: 11 },
-            { name: "M. Retegui", pos: "ST", number: 32 },
-          ],
-        },
-        prediction: {
-          oneXTwo: { home: 51, draw: 26, away: 23 },
-          over25: 64,
-          under25: 36,
-          bothTeamsToScore: 61,
-          doubleChance: { "1X": 77, X2: 49, "12": 74 },
-          expectedGoals: { home: 1.84, away: 1.29 },
-          mostLikelyOutcome: "1",
-          likelyScore: "2-1",
-          liveMinute: "63'",
-          statusDesc: "2H",
-          incidents: [
-            { type: "goal", class: "normal", time: 14, addedTime: null, isHome: true, player: "L. Martínez", assist: "M. Thuram", homeScore: 1, awayScore: 0 },
-            { type: "goal", class: "normal", time: 37, addedTime: null, isHome: false, player: "A. Lookman", assist: "M. Retegui", homeScore: 1, awayScore: 1 },
-            { type: "card", class: "yellow", time: 44, addedTime: null, isHome: false, player: "I. Hien", assist: "", homeScore: 1, awayScore: 1 },
-            { type: "goal", class: "normal", time: 56, addedTime: null, isHome: true, player: "F. Dimarco", assist: "N. Barella", homeScore: 2, awayScore: 1 },
-          ],
-        },
-        player_stats: {
-          marcatori: [
-            { name: "L. Martínez", team: "Inter", prob: "41%" },
-            { name: "M. Retegui", team: "Atalanta", prob: "34%" },
-            { name: "M. Thuram", team: "Inter", prob: "32%" },
-            { name: "A. Lookman", team: "Atalanta", prob: "29%" },
-          ],
-          tiri: [
-            { name: "L. Martínez", team: "Inter", prob: "66%" },
-            { name: "A. Lookman", team: "Atalanta", prob: "58%" },
-            { name: "M. Retegui", team: "Atalanta", prob: "54%" },
-          ],
-          ammoniti: [
-            { name: "M. de Roon", team: "Atalanta", prob: "31%" },
-            { name: "N. Barella", team: "Inter", prob: "27%" },
-          ],
-        },
-      },
-      {
-        id: "ls_1094825",
-        league: "Premier League",
-        kickoff: makeKickoffIso(0, 18, 30),
-        status: "notstarted",
-        home_team: "Arsenal",
-        away_team: "Liverpool",
-        home_score: null,
-        away_score: null,
-        home_lineup: {
-          teamName: "Arsenal",
-          formation: "4-3-3",
-          isOfficial: false,
-          startXI: [
-            { name: "D. Raya", pos: "GK", number: 22 },
-            { name: "B. White", pos: "RB", number: 4 },
-            { name: "W. Saliba", pos: "CB", number: 2 },
-            { name: "Gabriel", pos: "CB", number: 6 },
-            { name: "J. Timber", pos: "LB", number: 12 },
-            { name: "M. Ødegaard", pos: "CM", number: 8 },
-            { name: "T. Partey", pos: "CDM", number: 5 },
-            { name: "D. Rice", pos: "CM", number: 41 },
-            { name: "B. Saka", pos: "RW", number: 7 },
-            { name: "K. Havertz", pos: "ST", number: 29 },
-            { name: "G. Martinelli", pos: "LW", number: 11 },
-          ],
-        },
-        away_lineup: {
-          teamName: "Liverpool",
-          formation: "4-2-3-1",
-          isOfficial: false,
-          startXI: [
-            { name: "Alisson", pos: "GK", number: 1 },
-            { name: "T. Alexander-Arnold", pos: "RB", number: 66 },
-            { name: "I. Konaté", pos: "CB", number: 5 },
-            { name: "V. van Dijk", pos: "CB", number: 4 },
-            { name: "A. Robertson", pos: "LB", number: 26 },
-            { name: "R. Gravenberch", pos: "CDM", number: 38 },
-            { name: "A. Mac Allister", pos: "CDM", number: 10 },
-            { name: "M. Salah", pos: "RW", number: 11 },
-            { name: "D. Szoboszlai", pos: "CAM", number: 8 },
-            { name: "L. Díaz", pos: "LW", number: 7 },
-            { name: "D. Núñez", pos: "ST", number: 9 },
-          ],
-        },
-        prediction: {
-          oneXTwo: { home: 40, draw: 27, away: 33 },
-          over25: 62,
-          under25: 38,
-          bothTeamsToScore: 63,
-          doubleChance: { "1X": 67, X2: 60, "12": 73 },
-          expectedGoals: { home: 1.56, away: 1.38 },
-          mostLikelyOutcome: "1",
-          likelyScore: "2-1",
-          incidents: [],
-        },
-        player_stats: {
-          marcatori: [
-            { name: "M. Salah", team: "Liverpool", prob: "39%" },
-            { name: "B. Saka", team: "Arsenal", prob: "35%" },
-            { name: "K. Havertz", team: "Arsenal", prob: "28%" },
-          ],
-          tiri: [
-            { name: "B. Saka", team: "Arsenal", prob: "62%" },
-            { name: "M. Salah", team: "Liverpool", prob: "60%" },
-          ],
-          ammoniti: [
-            { name: "D. Rice", team: "Arsenal", prob: "26%" },
-            { name: "A. Mac Allister", team: "Liverpool", prob: "25%" },
-          ],
-        },
-      },
-    ];
-
-    const LEAGUES = ["Tutti", "Serie A", "Premier League", "La Liga", "Bundesliga", "Ligue 1", "Champions League"];
+    
+    let MATCHES_DATA = [];
+    let DB_SYNC_STATUS = { loaded: false, source: "nessun dato", updatedAt: null };
+const LEAGUES = ["Tutti", "Serie A", "Premier League", "La Liga", "Bundesliga", "Ligue 1", "Champions League"];
     const STATUS_FILTERS = [
       { id: "all", label: "Tutte" },
       { id: "live", label: "Live" },
@@ -505,32 +352,74 @@
               <button type="button" onclick="state.activeTab='giocatori';render();" class="rounded-xl px-4 py-2 text-xs font-bold border ${state.activeTab === "giocatori" ? "bg-emerald-500 text-slate-950 border-emerald-500" : "bg-[#182232] text-slate-300 border-white/[0.08]"}">Giocatori</button>
             </div>
 
-            ${state.activeTab === "formazioni" ? `
-              <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <div class="lg:col-span-7 space-y-3">
-                  <div class="flex items-center gap-2">
-                    <button type="button" onclick="state.pitchTeam='home';render();" class="rounded-lg px-3 py-1.5 text-xs font-bold border ${state.pitchTeam === "home" ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-[#182232] text-slate-400 border-white/[0.08]"}">${escapeHtml(match.home_team)}</button>
-                    <button type="button" onclick="state.pitchTeam='away';render();" class="rounded-lg px-3 py-1.5 text-xs font-bold border ${state.pitchTeam === "away" ? "bg-sky-500/20 text-sky-300 border-sky-500/40" : "bg-[#182232] text-slate-400 border-white/[0.08]"}">${escapeHtml(match.away_team)}</button>
+            ${state.activeTab === "formazioni" ? (() => {
+              const homeLu = match.home_lineup;
+              const awayLu = match.away_lineup;
+              const probableList = [
+                { side: "home", teamName: match.home_team, lu: homeLu },
+                { side: "away", teamName: match.away_team, lu: awayLu },
+              ].filter((x) => x.lu && Array.isArray(x.lu.startXI) && x.lu.startXI.length > 0 && !x.lu.isOfficial);
+
+              const officialList = [
+                { side: "home", teamName: match.home_team, lu: homeLu },
+                { side: "away", teamName: match.away_team, lu: awayLu },
+              ].filter((x) => x.lu && Array.isArray(x.lu.startXI) && x.lu.startXI.length > 0 && Boolean(x.lu.isOfficial));
+
+              const renderRosterCard = (item, badgeLabel, isOff) => {
+                const xi = Array.isArray(item.lu?.startXI) ? item.lu.startXI : [];
+                return `
+                  <div class="rounded-xl bg-[#182232] border ${isOff ? "border-emerald-500/30" : "border-amber-500/30"} p-4">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-sm font-bold text-white">${escapeHtml(item.lu?.teamName || item.teamName)}</span>
+                      <span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isOff ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border border-amber-500/30"}">${escapeHtml(badgeLabel)}</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mb-2">Modulo: ${escapeHtml(item.lu?.formation || "N/D")}</div>
+                    ${xi.length
+                      ? `<ul class="space-y-1.5 text-xs">${xi.map((pl) => `<li class="flex justify-between text-slate-200 border-b border-white/[0.05] pb-1 last:border-0"><span><strong class="${isOff ? "text-emerald-400" : "text-amber-300"}">${escapeHtml(pl.pos || "—")}</strong> ${escapeHtml(pl.name)}</span><span class="text-slate-400">#${escapeHtml(pl.number ?? "—")}</span></li>`).join("")}</ul>`
+                      : `<p class="text-xs text-slate-400">Formazione non disponibile</p>`}
                   </div>
-                  ${renderPitch(currentLineup, state.pitchTeam === "home")}
-                </div>
-                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                  ${[match.home_lineup, match.away_lineup].map((lu, idx) => {
-                    const tName = idx === 0 ? match.home_team : match.away_team;
-                    const xi = Array.isArray(lu?.startXI) ? lu.startXI : [];
-                    return `
-                      <div class="rounded-xl bg-[#182232] border border-white/[0.08] p-4">
-                        <div class="flex items-center justify-between mb-2">
-                          <span class="text-sm font-bold text-white">${escapeHtml(tName)}</span>
-                          <span class="text-xs text-slate-400">${escapeHtml(lu?.formation || "N/D")}</span>
+                `;
+              };
+
+              return `
+                <div class="mt-5 space-y-6">
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <div class="lg:col-span-7 space-y-3">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                          <button type="button" onclick="state.pitchTeam='home';render();" class="rounded-lg px-3 py-1.5 text-xs font-bold border ${state.pitchTeam === "home" ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-[#182232] text-slate-400 border-white/[0.08]"}">${escapeHtml(match.home_team)}</button>
+                          <button type="button" onclick="state.pitchTeam='away';render();" class="rounded-lg px-3 py-1.5 text-xs font-bold border ${state.pitchTeam === "away" ? "bg-sky-500/20 text-sky-300 border-sky-500/40" : "bg-[#182232] text-slate-400 border-white/[0.08]"}">${escapeHtml(match.away_team)}</button>
                         </div>
-                        ${xi.length ? `<ul class="space-y-1.5 text-xs">${xi.map((pl) => `<li class="flex justify-between text-slate-200 border-b border-white/[0.05] pb-1 last:border-0"><span><strong class="text-emerald-400">${escapeHtml(pl.pos || "")}</strong> ${escapeHtml(pl.name)}</span><span class="text-slate-400">#${escapeHtml(pl.number ?? "")}</span></li>`).join("")}</ul>` : `<p class="text-xs text-slate-400">In attesa delle formazioni</p>`}
+                        <span class="text-[11px] text-slate-400">Ordine: 1. Probabili · 2. Ufficiali</span>
                       </div>
-                    `;
-                  }).join("")}
+                      ${renderPitch(currentLineup, state.pitchTeam === "home")}
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-5">
+                      <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">1. Formazioni Probabili</h3>
+                          <span class="text-[11px] text-slate-400">${probableList.length} squadre</span>
+                        </div>
+                        ${probableList.length
+                          ? `<div class="space-y-3">${probableList.map((item) => renderRosterCard(item, "PROBABILE", false)).join("")}</div>`
+                          : `<div class="rounded-xl bg-[#182232]/70 border border-white/[0.06] p-3.5 text-xs text-slate-400">Nessuna formazione probabile presente per questo match.</div>`}
+                      </div>
+
+                      <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">2. Formazioni Ufficiali</h3>
+                          <span class="text-[11px] text-slate-400">${officialList.length} squadre</span>
+                        </div>
+                        ${officialList.length
+                          ? `<div class="space-y-3">${officialList.map((item) => renderRosterCard(item, "UFFICIALE", true)).join("")}</div>`
+                          : `<div class="rounded-xl bg-[#182232]/70 border border-white/[0.06] p-3.5 text-xs text-slate-400">Formazioni ufficiali non ancora pubblicate.</div>`}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ` : ""}
+              `;
+            })() : ""}
 
             ${state.activeTab === "pronostico" ? `
               <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -686,10 +575,11 @@
             .select("*")
             .order("kickoff", { ascending: true });
 
-          if (error || !Array.isArray(data) || !data.length) return;
+          if (error || !Array.isArray(data)) { DB_SYNC_STATUS = { loaded: false, source: "errore o nessun dato", updatedAt: new Date().toISOString() }; if (typeof render === "function") render(); return; }
+          DB_SYNC_STATUS = { loaded: true, source: "Supabase matches", updatedAt: new Date().toISOString() };
 
           const normalized = data.map(normalizeDbMatch).filter((m) => m && m.id && m.home_team && m.away_team);
-          if (!normalized.length) return;
+          if (!normalized.length) { if (Array.isArray(window.MATCHES_DATA)) window.MATCHES_DATA.length = 0; if (typeof render === "function") render(); return; }
 
           if (Array.isArray(window.MATCHES_DATA)) {
             window.MATCHES_DATA.splice(0, window.MATCHES_DATA.length, ...normalized);
